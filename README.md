@@ -13,6 +13,8 @@ Reachable from your phone, wired to the services you already self-host (photos, 
 
 **New to Jacquard?** The [guide](https://github.com/SHuttooo/jacquard/blob/main/docs/guide.md) explains what it does, which edition to pick and how to use it.
 
+**Installing with an AI assistant?** Give it this repository and ask it to follow [AGENTS.md](AGENTS.md). Doing it yourself? The steps are below.
+
 | | **[Jacquard](https://github.com/SHuttooo/jacquard)** | **Jacquard Server** (this repository) |
 |---|---|---|
 | Runs on | your Windows or Linux PC | Docker on a NAS, mini PC or Linux box |

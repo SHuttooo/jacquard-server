@@ -13,6 +13,8 @@ Joignable depuis le téléphone, relié aux services que tu héberges déjà (ph
 
 **Vous découvrez Jacquard ?** Le [guide](https://github.com/SHuttooo/jacquard/blob/main/docs/guide.fr.md) explique à quoi il sert, quelle édition choisir et comment s'en servir.
 
+**Installer avec une IA ?** Donnez-lui ce dépôt et demandez-lui de suivre [AGENTS.md](AGENTS.md). Vous préférez le faire vous-même ? Les étapes sont ci-dessous.
+
 | | **[Jacquard](https://github.com/SHuttooo/jacquard)** | **Jacquard Server** (ce dépôt) |
 |---|---|---|
 | Tourne sur | votre PC Windows ou Linux | Docker sur un NAS, un mini PC ou un Linux |

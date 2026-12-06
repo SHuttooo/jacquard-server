@@ -20,7 +20,10 @@ absolu() { case "$1" in /*) printf '%s' "$1" ;; *) mkdir -p "$1" && (cd "$1" && 
 echo "Jacquard (home-server edition): installing in $ICI"
 
 # 1. Settings of this edition
-[ -f homelab.env ] || { cp homelab.env.example homelab.env; chmod 600 homelab.env; ok "homelab.env created (edit it, then run ./install.sh again)"; }
+if [ ! -f homelab.env ]; then
+  cp homelab.env.example homelab.env; chmod 600 homelab.env
+  ok "homelab.env created: edit it (data folder, time zone, services), then run ./install.sh again"; exit 0
+fi
 # shellcheck disable=SC1091
 . ./CORE_VERSION
 # shellcheck disable=SC1091
