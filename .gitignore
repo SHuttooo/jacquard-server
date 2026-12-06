@@ -1,0 +1,6 @@
+# Installed core and everything personal: never in this repository
+/jarvis/
+/homelab.env
+/secrets-services/
+/donnees/
+*.bak

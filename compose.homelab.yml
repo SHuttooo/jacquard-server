@@ -1,0 +1,74 @@
+# Home-server extras, layered on top of the core's compose file:
+#   docker compose -f jarvis/deploy/docker/docker-compose.yml -f compose.homelab.yml …
+# install.sh and update.sh do this for you (through JARVIS_COMPOSE_EXTRA). Variables come from the core's
+# deploy/docker/.env, which install.sh fills from homelab.env (JARVIS_HOMELAB, JARVIS_CORE, SERVICES_HOST…).
+services:
+  jarvis:
+    environment:
+      # Self-hosted services (Immich, Paperless, Jellyfin, *arr…): keys in a secret file, never in git or in the env.
+      - JARVIS_SERVICES_HOTE=${SERVICES_HOST:-}
+      - JARVIS_SERVICES_CLES=/run/secrets/services_nas
+      - JARVIS_DOCKER_GARDIEN_JETON_FICHIER=/run/secrets/docker_gardien_jeton
+    secrets: [services_nas, docker_gardien_jeton]
+    networks: [dockergarde]
+
+  # Docker lab (profile "docker-lab"): Jacquard → guardian (rules: only jarvis-lab-* containers, approval cards)
+  # → restricted socket proxy → Docker socket. Jacquard never sees the socket or the proxy (separate internal networks).
+  docker-proxy:
+    profiles: [docker-lab]
+    image: lscr.io/linuxserver/socket-proxy@sha256:4e5e59efd3338205561c54262581992036e5a36ccca97d487b1d4ec41f9adc58
+    container_name: jarvis-docker-proxy
+    environment:
+      [CONTAINERS=1, IMAGES=1, POST=1, ALLOW_START=1, ALLOW_STOP=1, ALLOW_RESTARTS=1, ALLOW_LOGS=1, INFO=1, VERSION=1, PING=1,
+       EXEC=0, BUILD=0, COMMIT=0, VOLUMES=0, NETWORKS=0, SYSTEM=0, SECRETS=0, SERVICES=0, SWARM=0, NODES=0, TASKS=0,
+       CONFIGS=0, PLUGINS=0, AUTH=0, EVENTS=0, ALLOW_ARCHIVE=0, ALLOW_EXPORT=0, ALLOW_PAUSE=0, ALLOW_UNPAUSE=0,
+       ALLOW_TOP=0, ALLOW_CHANGES=0]
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    read_only: true
+    tmpfs: ["/run"]
+    networks: [dockerproxy]
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 64m
+    logging: { driver: json-file, options: { max-size: "5m", max-file: "2" } }
+
+  docker-gardien:
+    profiles: [docker-lab]
+    image: jarvis:local
+    container_name: jarvis-docker-gardien
+    user: "${PUID:-1000}:${PGID:-1000}"
+    entrypoint: ["tini", "--"]
+    command: ["node", "/docker-gardien.mjs"]
+    environment:
+      - TZ=${TZ:-UTC}
+      - DOCKER_URL=http://jarvis-docker-proxy:2375
+      - GARDIEN_PORT=7792
+      - GARDIEN_JETON_FICHIER=/run/secrets/docker_gardien_jeton
+      - LABO=${DOCKER_LAB_DIR:-/nonexistent}
+      - IP_PORTS=${DOCKER_LAB_IP:-127.0.0.1}
+    secrets: [docker_gardien_jeton]
+    volumes:
+      - ${JARVIS_CORE}/server/docker-gardien.mjs:/docker-gardien.mjs:ro
+    read_only: true
+    networks: [dockerproxy, dockergarde]
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    mem_limit: 128m
+    pids_limit: 64
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:7792/sante').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+
+networks:
+  dockerproxy: { internal: true }   # guardian ↔ socket proxy only
+  dockergarde: { internal: true }   # jarvis ↔ guardian only
+
+secrets:
+  services_nas:
+    file: ${JARVIS_HOMELAB}/secrets-services/services.json
+  docker_gardien_jeton:
+    file: ${JARVIS_HOMELAB}/secrets-services/docker-guardian-token
