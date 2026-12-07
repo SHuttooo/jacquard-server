@@ -1,8 +1,17 @@
+<p align="center"><img src="docs/images/logo.png" width="96" alt=""></p>
+
 <h1 align="center">Jacquard · home-server edition</h1>
 
 <p align="center"><b>Your self-hosted AI agent harness, always on, on your NAS or home server.</b><br>
 Reachable from your phone, wired to the services you already self-host (photos, documents, media), backed up with the rest of your NAS.</p>
 
+<p align="center">
+<img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-blue">
+<img alt="Docker" src="https://img.shields.io/badge/Docker-Compose%20v2-2496ed">
+<img alt="Runs on" src="https://img.shields.io/badge/runs%20on-NAS%20%C2%B7%20mini%20PC%20%C2%B7%20Linux-2ea44f">
+<img alt="No API key" src="https://img.shields.io/badge/API%20key-not%20needed-orange">
+<img alt="Status" src="https://img.shields.io/badge/status-alpha-lightgrey">
+</p>
 <p align="center"><b>English</b> · <a href="README.fr.md">Français</a></p>
 
 > **Two editions, one code base.**
@@ -21,6 +30,8 @@ Reachable from your phone, wired to the services you already self-host (photos, 
 | Install | one installer | `./install.sh` |
 | Available | while your computer is on | always, also from your phone |
 | Extras | | sandbox for agent code, self-hosted services, Docker lab |
+
+<p align="center"><img src="docs/images/telephone.png" width="24%" alt="Jacquard on a phone"></p>
 
 ## What this edition adds to the core
 

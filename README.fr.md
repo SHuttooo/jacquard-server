@@ -1,8 +1,17 @@
+<p align="center"><img src="docs/images/logo.png" width="96" alt=""></p>
+
 <h1 align="center">Jacquard · édition serveur maison</h1>
 
 <p align="center"><b>Ton harnais d'agents IA auto-hébergé, allumé en permanence, sur ton NAS ou ton serveur maison.</b><br>
 Joignable depuis le téléphone, relié aux services que tu héberges déjà (photos, documents, médias), sauvegardé avec le reste du NAS.</p>
 
+<p align="center">
+<img alt="Licence : AGPL-3.0" src="https://img.shields.io/badge/licence-AGPL--3.0-blue">
+<img alt="Docker" src="https://img.shields.io/badge/Docker-Compose%20v2-2496ed">
+<img alt="Runs on" src="https://img.shields.io/badge/runs%20on-NAS%20%C2%B7%20mini%20PC%20%C2%B7%20Linux-2ea44f">
+<img alt="Sans clé API" src="https://img.shields.io/badge/cl%C3%A9%20API-inutile-orange">
+<img alt="État" src="https://img.shields.io/badge/%C3%A9tat-alpha-lightgrey">
+</p>
 <p align="center"><a href="README.md">English</a> · <b>Français</b></p>
 
 > **Deux éditions, un seul code.**
