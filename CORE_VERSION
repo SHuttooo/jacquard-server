@@ -1,4 +1,4 @@
 # The Jacquard core this server edition installs. Bumped by maintainers after the core's tests pass.
 # CORE_REF is a tag or a commit: never a moving branch, so every install of a given server release is identical.
 CORE_REPO=https://github.com/SHuttooo/jacquard.git
-CORE_REF=5771c94add4bbe06f1affd8d45a2e927b4dc6eb7
+CORE_REF=e9ea2b900e49d68953244301ca5cdbef2a371449
