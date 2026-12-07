@@ -34,7 +34,7 @@ Jacquard listens on `127.0.0.1` only. To reach it from your phone, install [Tail
 tailscale serve --bg --https=8444 http://127.0.0.1:7777
 ```
 
-Add the address it prints (`my-nas.my-tailnet.ts.net:8444`) to `jarvis/config/local.yaml › jarvis › hotes_autorises`, open it on the phone and choose "Add to Home screen". Do not open a port to the internet.
+Add the address it prints (`my-nas.my-tailnet.ts.net:8444`) to `jacquard/config/local.yaml › jacquard › hotes_autorises`, open it on the phone and choose "Add to Home screen". Do not open a port to the internet.
 
 ## A PC next to the NAS (optional)
 
@@ -42,4 +42,4 @@ A PC with a GPU brings local models (LM Studio, Ollama), fast dictation and the 
 
 ## Backups
 
-Back up the whole `jacquard-server/` folder with your usual NAS backup, `jarvis/data/` (database, archive, projects) and `jarvis/journal/` (audit log) above all. `secrets-services/` and `jarvis/comptes/` hold keys and sign-ins: keep them in an encrypted backup only.
+Back up the whole `jacquard-server/` folder with your usual NAS backup, `jacquard/data/` (database, archive, projects) and `jacquard/journal/` (audit log) above all. `secrets-services/` and `jacquard/comptes/` hold keys and sign-ins: keep them in an encrypted backup only.

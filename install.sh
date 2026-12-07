@@ -31,7 +31,7 @@ fi
 
 # 2. The core, at the pinned version
 command -v git >/dev/null 2>&1 || stop "git not found: install git (on a NAS: through its package center, or use the Docker image alpine/git)."
-CORE="${JARVIS_CORE_DIR:-$ICI/jarvis}"
+CORE="${JACQUARD_CORE_DIR:-$ICI/jacquard}"
 if [ ! -d "$CORE/.git" ]; then
   info "downloading the Jacquard core ($CORE_REPO)…"
   git clone --quiet "$CORE_REPO" "$CORE" || stop "could not clone $CORE_REPO"
@@ -60,14 +60,14 @@ poser "$ENVF" MEMOIRE "${MEMORY:-4g}"
 poser "$ENVF" PROCESSEURS "${CPUS:-2}"
 poser "$ENVF" NAVIGATEUR "${BROWSER:-0}"
 poser "$ENVF" DICTEE "${DICTATION:-0}"
-poser "$ENVF" JARVIS_HOMELAB "$ICI"
-poser "$ENVF" JARVIS_CORE "$CORE"
+poser "$ENVF" JACQUARD_HOMELAB "$ICI"
+poser "$ENVF" JACQUARD_CORE "$CORE"
 poser "$ENVF" SERVICES_HOST "${SERVICES_HOST:-}"
 poser "$ENVF" DOCKER_LAB_IP "${DOCKER_LAB_IP:-127.0.0.1}"
 if [ -n "${DOCKER_LAB_DIR:-}" ]; then
   poser "$ENVF" DOCKER_LAB_DIR "$(absolu "$DOCKER_LAB_DIR")"
   poser "$ENVF" COMPOSE_PROFILES docker-lab
-  ok "Docker lab on (containers jarvis-lab-*, folder $DOCKER_LAB_DIR)"
+  ok "Docker lab on (containers jacquard-lab-*, folder $DOCKER_LAB_DIR)"
 else
   poser "$ENVF" DOCKER_LAB_DIR ""
   poser "$ENVF" COMPOSE_PROFILES ""
@@ -77,4 +77,4 @@ fi
 ok "core settings written to $ENVF"
 
 # 5. The core's own installer does the rest (folders, account, audit log, build, start), with our compose layer
-JARVIS_COMPOSE_EXTRA="$ICI/compose.homelab.yml" sh "$CORE/scripts/installer.sh" "$@"
+JACQUARD_COMPOSE_EXTRA="$ICI/compose.homelab.yml" sh "$CORE/scripts/installer.sh" "$@"

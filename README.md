@@ -39,7 +39,7 @@ Reachable from your phone, wired to the services you already self-host (photos, 
 |---|---|
 | **One-command install** | `./install.sh` downloads the pinned core, prepares folders, tokens and settings, asks for your admin account, builds and starts. Safe to re-run. |
 | **Self-hosted services** | Jacquard agents can search and act on Immich, Paperless-ngx, Jellyfin, Jellyseerr, Radarr, Sonarr, Prowlarr, Bazarr, qBittorrent, Audiobookshelf and n8n, with keys kept in a secret file outside every repository. [docs/services.md](docs/services.md) |
-| **Docker lab** | Agents may start throwaway `jarvis-lab-*` containers to try things, through a guardian and a restricted socket proxy, never the Docker socket itself, and only with your approval. |
+| **Docker lab** | Agents may start throwaway `jacquard-lab-*` containers to try things, through a guardian and a restricted socket proxy, never the Docker socket itself, and only with your approval. |
 | **NAS guides** | UGREEN, Synology, TrueNAS SCALE, Unraid, Proxmox / Debian: paths, users, starting at boot. [docs/nas.md](docs/nas.md) |
 | **Pinned, reproducible updates** | Each release of this edition names one exact core commit. `git pull && ./update.sh` moves to it and keeps your data. |
 
@@ -50,7 +50,7 @@ You need Docker with Compose v2, git, 4 GB of free memory, and one engine: a Cla
 ```bash
 git clone https://github.com/SHuttooo/jacquard-server.git jacquard-server && cd jacquard-server
 ./install.sh                     # first run creates homelab.env: edit it (data folder, services), then run again
-docker exec -it jarvis claude    # sign in to your subscription once (or: codex login --device-auth, agy)
+docker exec -it jacquard claude    # sign in to your subscription once (or: codex login --device-auth, agy)
 ```
 
 Open `http://127.0.0.1:7777` on the server, or set up phone access with Tailscale ([docs/nas.md](docs/nas.md#phone-access)). Jacquard never listens on your network directly.
@@ -64,7 +64,7 @@ jacquard-server/               this repository
 ├─ compose.homelab.yml       server extras layered on the core's compose file
 ├─ homelab.env               your settings (created by install.sh, never committed)
 ├─ secrets-services/         service keys, Docker guardian token (600, never committed)
-└─ jarvis/                   the core, checked out at CORE_VERSION (never committed)
+└─ jacquard/                   the core, checked out at CORE_VERSION (never committed)
 ```
 
 ## Update

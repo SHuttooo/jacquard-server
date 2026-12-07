@@ -6,7 +6,7 @@ ICI=$(cd "$(dirname "$0")" && pwd)
 cd "$ICI"
 # shellcheck disable=SC1091
 . ./CORE_VERSION
-CORE="${JARVIS_CORE_DIR:-$ICI/jarvis}"
+CORE="${JACQUARD_CORE_DIR:-$ICI/jacquard}"
 [ -d "$CORE/.git" ] || { echo "No core in $CORE: run ./install.sh first." >&2; exit 1; }
 git -C "$CORE" fetch --quiet --tags origin
 if [ -n "$(git -C "$CORE" status --porcelain --untracked-files=no)" ]; then

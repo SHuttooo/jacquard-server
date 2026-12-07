@@ -38,7 +38,7 @@ Il faut Docker avec Compose v2, git, 4 Go de mémoire libre et un moteur : abonn
 ```bash
 git clone https://github.com/SHuttooo/jacquard-server.git jacquard-server && cd jacquard-server
 ./install.sh                     # le 1er passage crée homelab.env : le compléter (dossier de données, services), puis relancer
-docker exec -it jarvis claude    # se connecter une fois à l'abonnement (ou : codex login --device-auth, agy)
+docker exec -it jacquard claude    # se connecter une fois à l'abonnement (ou : codex login --device-auth, agy)
 ```
 
 Guides par NAS (UGREEN, Synology, TrueNAS, Unraid, Proxmox) : [docs/nas.md](docs/nas.md). Services auto-hébergés : [docs/services.md](docs/services.md). Mise à jour : `git pull && ./update.sh`.
