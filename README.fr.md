@@ -7,6 +7,7 @@ Joignable depuis le téléphone, relié aux services que tu héberges déjà (ph
 
 <p align="center">
 <img alt="Licence : AGPL-3.0" src="https://img.shields.io/badge/licence-AGPL--3.0-blue">
+<img alt="Version" src="https://img.shields.io/badge/version-1.1.0-5b53d6">
 <img alt="Docker" src="https://img.shields.io/badge/Docker-Compose%20v2-2496ed">
 <img alt="Runs on" src="https://img.shields.io/badge/runs%20on-NAS%20%C2%B7%20mini%20PC%20%C2%B7%20Linux-2ea44f">
 <img alt="Sans clé API" src="https://img.shields.io/badge/cl%C3%A9%20API-inutile-orange">

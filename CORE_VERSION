@@ -1,4 +1,6 @@
 # The Jacquard core this server edition installs. Bumped by maintainers after the core's tests pass.
 # CORE_REF is a tag or a commit: never a moving branch, so every install of a given server release is identical.
+# Release number shared by the desktop app, the core and this server edition.
+JACQUARD_VERSION=1.1.0
 CORE_REPO=https://github.com/SHuttooo/jacquard.git
-CORE_REF=e9ea2b900e49d68953244301ca5cdbef2a371449
+CORE_REF=c79e72318568074999061e9a6c6a4201d8a0696e
