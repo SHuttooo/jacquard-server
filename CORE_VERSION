@@ -3,4 +3,4 @@
 # Release number shared by the desktop app, the core and this server edition.
 JACQUARD_VERSION=1.1.0
 CORE_REPO=https://github.com/SHuttooo/jacquard.git
-CORE_REF=c79e72318568074999061e9a6c6a4201d8a0696e
+CORE_REF=e348a851540cfba2a6fe6c6d7927a8eda31bd876
